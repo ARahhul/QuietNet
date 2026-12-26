@@ -492,14 +492,14 @@ referencing = ">=0.31.0"
 
 [[package]]
 name = "mcp"
-version = "2.3.0"
+version = "2.4.1"
 description = "Model Context Protocol SDK"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp-2.3.0-py3-none-any.whl", hash = "sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"},
-    {file = "mcp-2.3.0.tar.gz", hash = "sha256:8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"},
+    {file = "mcp-2.4.1-py3-none-any.whl", hash = "sha256:172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681"},
+    {file = "mcp-2.4.1.tar.gz", hash = "sha256:9617ceb4193b1f6600c38749a71a5ec707fbc1201f8ae5bff2d951252eb5030d"},
 ]
 
 [package.dependencies]
@@ -509,12 +509,18 @@ anyio = [
 ]
 httpx2 = ">=2.10.0"
 jsonschema = ">=4.20.0"
-mcp-types = "2.3.0"
+mcp-types = "2.4.1"
 opentelemetry-api = ">=1.28.0"
-pydantic = ">=2.12.0"
+pydantic = [
+    {version = ">=2.12.0", markers = "python_version < \"3.15\""},
+    {version = ">=2.14.0", markers = "python_version >= \"3.15\""},
+]
 pyjwt = {version = ">=2.10.1", extras = ["crypto"]}
 python-multipart = ">=0.0.9"
-pywin32 = {version = ">=311", markers = "sys_platform == \"win32\""}
+pywin32 = [
+    {version = ">=311", markers = "sys_platform == \"win32\" and python_version < \"3.15\""},
+    {version = ">=312", markers = "sys_platform == \"win32\" and python_version >= \"3.15\""},
+]
 sse-starlette = ">=3.0.0"
 starlette = [
     {version = ">=0.27", markers = "python_version < \"3.14\""},
@@ -527,21 +533,25 @@ uvicorn = {version = ">=0.31.1", markers = "sys_platform != \"emscripten\""}
 [package.extras]
 cli = ["python-dotenv (>=1.0.0)", "typer (>=0.16.0)"]
 rich = ["rich (>=13.9.4)"]
+skills = ["pyyaml (>=6.0.2)"]
 
 [[package]]
 name = "mcp-types"
-version = "2.3.0"
+version = "2.4.1"
 description = "Model Context Protocol wire types"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp_types-2.3.0-py3-none-any.whl", hash = "sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"},
-    {file = "mcp_types-2.3.0.tar.gz", hash = "sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"},
+    {file = "mcp_types-2.4.1-py3-none-any.whl", hash = "sha256:7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a"},
+    {file = "mcp_types-2.4.1.tar.gz", hash = "sha256:330e190ecf6bf41386cf101fd275545f68479887c2c44d622658d749b367295a"},
 ]
 
 [package.dependencies]
-pydantic = ">=2.12.0"
+pydantic = [
+    {version = ">=2.12.0", markers = "python_version < \"3.15\""},
+    {version = ">=2.14.0", markers = "python_version >= \"3.15\""},
+]
 typing-extensions = ">=4.13.0"
 
 [[package]]
@@ -1320,4 +1330,4 @@ ifaddr = ">=0.1.7"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "6817092711b586a485867d52c84a6e76fac7fe3dff3922f547d6b06cc98d3a60"
+content-hash = "a58bf540a97dd8f599e398e8af240cc8e3aa7eea6b2717ac7bdc462fb4a94044"
